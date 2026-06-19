@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Accessory Store</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        position: relative;
+        min-height: 100vh;
+        font-family: Serif;
+    }
+
+    .background {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: url('https://media.theeverygirl.com/wp-content/uploads/2024/07/the-everygirl-feature-amazon-summer-accessories-2025.jpg');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.3;
+        z-index: -1;
+    }
+
+    header {
+        background-color: rgba(255, 255, 255, 0.8);
+        padding: 20px 0;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        animation: fadeSlideIn 1.5s ease-out;
+    }
+
+    h1 {
+        font-size: 50px;
+        color: darkblue;
+        margin: 0;
+        animation: bounceIn 1.5s ease-out;
+    }
+
+    nav {
+        text-align: left;
+        padding: 10px;
+        animation: fadeSlideIn 2s ease-out;
+    }
+
+    a {
+        font-size: 18px;
+        margin-right: 10px;
+        text-decoration: none;
+        color: darkblue;
+        transition: color 0.3s;
+    }
+
+    a:hover {
+        color: crimson;
+    }
+
+
+    .card-container {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 40px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 10px;
+        width: 200px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 14px;
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+    }
+        .marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    animation: marquee 10s linear infinite;
+    display: inline-block;
+    color: darkblue;
+    font-size: 50px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Transparent Background Image -->
+<div class="background"></div>
+
+<<header>
+    <div class="marquee"><span>Welcome to Trendy Accessories</span></div>
+    <nav>
+        <a href="{% url 'index' %}">Home |</a>
+        <a href="{% url 'shop' %}">Shop |</a>
+        <a href="{% url 'cart' %}">Cart |</a>
+        <a href="{% url 'about' %}">About</a>
+    </nav>
+</header>
+
+<!-- Your main content goes here -->
+<div class="card-container">
+  <div class="card">
+    <img src="https://blingbag.co.in/cdn/shop/files/IvoryMriyaniBridalJewellerySet_1.jpg?v=1729164074" alt="Accessory 1">
+    <p><strong>Jewellery</strong></p>
+  </div>
+  <div class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG2vwprCI335YqUYL17yb5cGnV8SVevYA31g&s" alt="Accessory 2">
+    <p><strong>Bags</strong></p>
+  </div>
+  <div class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNbRo9GifymKnx8zvXHHkTsfLBhD8bJlX4AQ&s" alt="Accessory 3">
+    <p><strong>Shoes</strong></p>
+  </div>
+  <div class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOZ_u0y__UKj0WIPw1oV4BUoLnOxnCP0ZiWg&s" alt="Accessory 4">
+    <p><strong>Watches</strong></p>
+  </div>
+</div>
+
+
+<footer>
+  <p>&copy; 2025 Trendy Accessories</p>
+</footer>
+
+</body>
+</html>

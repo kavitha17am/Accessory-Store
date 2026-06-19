@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Details</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            font-family: Serif;
+            color: #333;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: darkblue;
+            margin: 0;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        a {
+            font-size: 18px;
+            margin: 0 10px;
+            text-decoration: none;
+            color: darkblue;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .product-detail {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            background-color: #fff;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .product-detail img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 10px;
+            margin-right: 30px;
+        }
+
+        .product-info {
+            max-width: 400px;
+        }
+
+        .product-info h2 {
+            color: darkblue;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .product-info p {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .buy-btn {
+            background-color: darkblue;
+            color: white;
+        }
+
+        .cart-btn {
+            background-color: lightblue;
+            color: darkblue;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 14px;
+            padding: 15px;
+            background-color: #333;
+            color: #fff;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><b>Product Details</b></h1>
+    <nav>
+        <a href="{% url 'index' %}">Home</a> |
+        <a href="{% url 'shop' %}">Shop</a> |
+        <a href="{% url 'cart' %}">Cart</a>
+    </nav>
+</header>
+
+<div class="product-detail">
+    <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/26/c7c274b5-4aeb-4711-8de6-29d13e1dd22f_FashionAccessories_A9XL843N4J_AL3.jpeg">
+
+    <div class="product-info">
+        <h2>Leather Bracelet</h2>
+        <p><strong>Material:</strong> Genuine Leather</p>
+        <p><strong>Size:</strong> Medium</p>
+        <p><strong>Color:</strong> Black</p>
+        <p><strong>Description:</strong> Adjustable Fit, Unisex Design</p>
+
+        <form method="post" action="{% url 'buy_now' %}">
+            {% csrf_token %}
+            <input type="hidden" name="product_name" value="earring">
+            <button type="submit" class="buy-btn">Buy Now</button>
+        </form>
+
+        <form action="{% url 'add_to_cart' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="product_name" value="Bracelet">
+            <input type="hidden" name="product_price" value="12.49">
+            <button type="submit" class="cart-btn">Add to Cart</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    &copy; 2025 Trendy Accessories
+</footer>
+
+</body>
+</html>

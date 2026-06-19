@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop - Trendy Accessories</title>
+    <style>
+        body {
+            background-color: white;
+            font-family: Serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: darkblue;
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-family: Serif;
+            color: darkblue;
+        }
+
+        a {
+            font-size: 18px;
+            font-family: Serif;
+            text-decoration: none;
+            color: darkblue;
+            margin: 0 10px;
+        }
+
+        nav {
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: lightblue;
+            color: darkblue;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns */
+            gap: 30px;
+            padding: 40px 60px;
+        }
+
+        .product-card {
+            border: 1px solid #ccc; /* Outline box */
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+            background-color: #fdfdfd;
+        }
+
+        .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 40px;
+}
+
+.product-card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+    background-color: #fdfdfd;
+}
+
+.product-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<h1><b>Trendy Accessories</b></h1>
+
+<nav>
+    <a href="{% url 'index' %}">Home |</a>
+    <a href="{% url 'shop' %}">Shop |</a>
+    <a href="{% url 'cart' %}">Cart |</a>
+    <a href="{% url 'about' %}">About</a>
+</nav>
+
+<h2>Our Collection</h2>
+
+<div class="product-grid">
+    <div class="product-card">
+        <img src="https://i.etsystatic.com/6120089/r/il/07a408/4181783930/il_570xN.4181783930_tcwu.jpg" alt="Earrings">
+        <h3>Stylish Earrings</h3>
+        <p>$10.99</p>
+        <a href="{% url 'product-earring' %}"><button>View</button></a>
+    </div>
+
+    <div class="product-card">
+        <img src="https://jokerandwitch.com/cdn/shop/files/AMWW881_2_53b0c5a0-5bd9-4793-8c74-01f274afae97.jpg?v=1746508300&width=1080" alt="Watch">
+        <h3>Elegant Watch</h3>
+        <p>$25.00</p>
+        <a href="{% url 'product-watch' %}"><button>View</button></a>
+    </div>
+
+    <div class="product-card">
+        <img src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/NI_CATALOG/IMAGES/CIW/2024/7/26/c7c274b5-4aeb-4711-8de6-29d13e1dd22f_FashionAccessories_A9XL843N4J_AL3.jpeg" alt="Bracelet">
+        <h3>Leather Bracelet</h3>
+        <p>$12.49</p>
+        <a href="{% url 'product-bracelet' %}"><button>View</button></a>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 Trendy Accessories</p>
+</footer>
+
+</body>
+</html>
